@@ -1,0 +1,1 @@
+from modules.quizzes.routes import quiz_bp

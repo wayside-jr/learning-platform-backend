@@ -1,0 +1,1 @@
+from modules.auth.routes import auth_bp
