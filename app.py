@@ -1,8 +1,10 @@
+
 from flask import Flask
 from sqlalchemy import text
+from flask_cors import CORS
 
 from config import Config
-from extensions import db, migrate,jwt
+from extensions import db, migrate, jwt
 from modules.auth import auth_bp
 from modules.enrollments import enrollment_bp
 from modules.courses import course_bp
@@ -13,8 +15,21 @@ from modules.quizzes import quiz_bp
 
 def create_app():
     app = Flask(__name__)
-
     app.config.from_object(Config)
+
+    CORS(
+        app,
+        resources={
+            r"/*": {
+                "origins": [
+                    "http://localhost:5173",
+                    "http://127.0.0.1:5173"
+                ]
+            }
+        },
+        allow_headers=["Content-Type", "Authorization"],
+        methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]
+    )
 
     db.init_app(app)
     migrate.init_app(app, db)
